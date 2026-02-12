@@ -3,8 +3,12 @@
         <div class="flex justify-between items-center">
             <h2 class="font-bold text-2xl text-gray-800">📦 Gerenciamento de Estoque</h2>
             <a href="{{ route('products.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition">
-                + Novo Produto
+                + Novo Produto 
             </a>
+            <a href="{{ route('products.pdf') }}" target="_blank" class="bg-gray-800 hover:bg-black text-white px-4 py-2 rounded-lg text-sm font-bold transition">
+                📄 Exportar PDF
+            </a>
+            
         </div>
     </x-slot>
 
@@ -32,7 +36,15 @@
                             @foreach ($products as $product)
                             <tr>
                                 <td class="px-6 py-4 font-mono text-sm">{{ $product->sku }}</td>
-                                <td class="px-6 py-4 font-bold">{{ $product->name }}</td>
+                               <td class="px-6 py-4">
+                                <div class="text-sm font-bold text-gray-900">
+                                    {{ $product->name }}
+                                </div>
+
+                                <div class="text-xs text-gray-500">
+                                    {{ $product->category->name ?? 'Sem Categoria' }}
+                                </div>
+                                </td>
                                 <td class="px-6 py-4">
                                     <span class="px-3 py-1 rounded-full text-xs font-black {{ $product->quantity < 5 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
                                         {{ $product->quantity }}

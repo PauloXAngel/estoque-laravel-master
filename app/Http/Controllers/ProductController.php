@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+
 
 class ProductController extends Controller
 {
@@ -26,26 +28,30 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('products.create');
+        $categories = \App\Models\Category::all(); // Busca as categorias
+        return view('products.create', compact('categories')); // Envia para a blade
     }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-    // Validação robusta
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'sku' => 'required|string|unique:products',
-            'quantity' => 'required|integer|min:0',
-            'price' => 'required|numeric|min:0',
-        ]);
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'sku' => 'required|string|unique:products,sku', // Aqui o Laravel checa se o SKU já existe antes de tentar salvar
+        'price' => 'required|numeric|min:0',
+        'quantity' => 'required|integer|min:0',
+        'category_id' => 'nullable|exists:categories,id',
+    ], [
+        // Mensagem personalizada (opcional)
+        'sku.unique' => 'Este SKU já está cadastrado em outro produto.'
+    ]);
 
-        Product::create($validated);
+    Product::create($request->all());
 
-        return redirect()->route('products.index')->with('success', 'Produto cadastrado!');
-    }
+    return redirect()->route('products.index')->with('success', 'Produto cadastrado!');
+}
 
     /**
      * Display the specified resource.
@@ -87,5 +93,11 @@ class ProductController extends Controller
     {
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Produto removido!');
+    }
+    public function exportPDF()
+    {
+        $products =\App\Models\Product::all();
+        $pdf = Pdf::loadView('products.report', compact('products'));
+        return $pdf->stream('relatorio-estoque.pdf');
     }
 }

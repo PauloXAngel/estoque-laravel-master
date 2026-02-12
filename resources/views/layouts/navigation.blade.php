@@ -19,6 +19,9 @@
                 <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')">
                 {{ __('Gerenciar Estoque') }}
                 </x-nav-link>
+                <x-nav-link :href="route('movements.index')" :active="request()->routeIs('movements.*')">
+                {{ __('Histórico') }}
+                </x-nav-link>
             </div>
             </div>
 

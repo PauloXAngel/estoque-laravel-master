@@ -16,6 +16,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Movimentação de Estoque (Deve vir antes ou separado do resource)
     Route::post('/products/{product}/move', [StockMovementController::class, 'store'])->name('products.move');
+    Route::get('/export-pdf', [ProductController::class, 'exportPDF'])->name('products.pdf');
+    Route::get('/movements', [StockMovementController::class, 'index'])->name('movements.index');
+
 
     // CRUD de Produtos
     Route::resource('products', ProductController::class);
@@ -24,6 +27,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    
+    
+
 });
 
 require __DIR__.'/auth.php';

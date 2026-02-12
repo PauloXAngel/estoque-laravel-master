@@ -1,19 +1,22 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use SoftDeletes; // Ativa o lixo eletrônico que configuramos na migration
-
+    // Adicione 'category_id' nesta lista
     protected $fillable = [
-        'name',
-        'sku',
-        'description',
-        'quantity',
-        'price',
+        'name', 
+        'sku', 
+        'price', 
+        'quantity', 
+        'category_id' 
     ];
+
+    // O relacionamento que já fizemos
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

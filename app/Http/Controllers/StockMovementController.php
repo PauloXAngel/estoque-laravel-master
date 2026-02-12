@@ -38,5 +38,16 @@ class StockMovementController extends Controller
         $product->increment('quantity', $quantity);
 
         return redirect()->route('products.index')->with('success', 'Estoque atualizado com sucesso!');
+
+
     }
+
+    public function index()
+    {
+        // Pega as movimentações mais recentes com os dados do produto junto (Eager Loading)
+        $movements = StockMovement::with('product')->latest()->paginate(15);   
+        return view('movements.index', compact('movements'));
+    }
+
+
 }
